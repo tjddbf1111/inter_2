@@ -1,0 +1,12 @@
+/* 반복 사용 가능한 공통 유틸리티 */
+.text-muted {
+  color: #777777;
+}
+
+.text-small {
+  font-size: 14px;
+}
+
+.align-right {
+  text-align: right;
+}

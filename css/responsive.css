@@ -1,0 +1,464 @@
+/* 반응형 — Week 9 PDF의 브레이크포인트 구간 사용 */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .container {
+    width: 90%;
+  }
+
+  .section-heading {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .book-intro,
+  .hero-top,
+  .author-content {
+    column-gap: 24px;
+  }
+
+  .book-actions {
+    max-width: 100%;
+  }
+
+  .hero-title {
+    font-size: 54px;
+  }
+
+  .hero-subtitle {
+    font-size: 27px;
+  }
+
+  .section-heading h2,
+  .quote-section p {
+    font-size: 34px;
+  }
+
+  .artwork-row {
+    width: 90%;
+  }
+
+  .author-content {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+  }
+
+  .author-photo-card,
+  .author-biography {
+    width: 100%;
+  }
+
+  .awards-block h3 {
+    width: 100vw;
+    margin-left: -5vw;
+    padding: 0 5vw 15px;
+  }
+
+  .publication-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 60px 24px;
+  }
+
+  .book-card {
+    width: auto;
+  }
+
+  .book-card-image {
+    height: 300px;
+  }
+
+  .references-grid {
+    flex-wrap: wrap;
+    gap: 36px 24px;
+  }
+
+  .reference-column {
+    width: 32%;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    font-size: 16px;
+  }
+
+  .container {
+    width: 88%;
+  }
+
+  .site-header {
+    padding-top: 28px;
+    padding-bottom: 12px;
+  }
+
+  .site-label {
+    font-size: 14px;
+  }
+
+  .hero {
+    padding-top: 52px;
+  }
+
+  .hero-top {
+    display: flex;
+    flex-direction: column;
+    gap: 46px;
+  }
+
+  .hero-title-block {
+    width: 100%;
+  }
+
+  .hero-title {
+    font-size: 42px;
+  }
+
+  .hero-title-en {
+    font-size: 38px;
+  }
+
+  .hero-subtitle,
+  .hero-title-en-block .hero-subtitle {
+    margin-top: 28px;
+    font-size: 23px;
+  }
+
+  .hero-image {
+    margin-top: 54px;
+  }
+
+  .quote-section {
+    padding-top: 40px;
+    padding-bottom: 52px;
+  }
+
+  .quote-section p {
+    font-size: 27px;
+  }
+
+  .book-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding-bottom: 120px;
+  }
+
+  .book-facts,
+  .book-description,
+  .main-book-cover {
+    width: 100%;
+  }
+
+  .book-actions {
+    width: 100%;
+    max-width: none;
+  }
+
+  .button {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .book-facts .fact-row {
+    font-size: 16px;
+  }
+
+  .main-book-cover {
+    padding-top: 0;
+  }
+
+  .main-book-cover img {
+    width: 52%;
+  }
+
+  .book-description {
+    font-size: 16px;
+  }
+
+  .section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 6% 15px;
+  }
+
+  .section-heading h2 {
+    width: 100%;
+    font-size: 30px;
+  }
+
+  .section-heading h2:last-child {
+    font-size: 24px;
+  }
+
+  .section-lead {
+    margin-top: 32px;
+  }
+
+  .section-lead p {
+    width: 100%;
+    font-size: 17px;
+  }
+
+  .art-section {
+    padding-top: 0;
+  }
+
+  .art-section .section-lead {
+    margin-top: 32px;
+  }
+
+  .artwork-list {
+    padding-top: 58px;
+    padding-bottom: 85px;
+  }
+
+  .artwork-row,
+  .artwork-row-left,
+  .artwork-row-right,
+  .artwork-row-wide,
+  .artwork-row-center {
+    width: 100%;
+    margin-left: 0;
+    margin-bottom: 60px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .artwork-row-right .artwork-copy {
+    order: 2;
+  }
+
+  .artwork-row-right .artwork-image {
+    order: 1;
+  }
+
+  .artwork-image,
+  .artwork-copy,
+  .artwork-row-left .artwork-image,
+  .artwork-row-left .artwork-copy,
+  .artwork-row-wide .artwork-image,
+  .artwork-row-wide .artwork-copy {
+    width: 100%;
+  }
+
+  .artwork-copy h3 {
+    margin-bottom: 14px;
+    font-size: 19px;
+  }
+
+  .artwork-copy p {
+    font-size: 16px;
+  }
+
+  /* 작품 설명은 터치 환경에서 호버 없이도 읽을 수 있도록 상시 표시 */
+  @media (max-width: 767px) {
+    .art-section .artwork-copy {
+      min-height: 0;
+      padding: 26px;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+      transition: none;
+    }
+
+    .art-section .artwork-image img {
+      opacity: 1;
+    }
+  }
+
+  .photo-intro {
+    padding-bottom: 58px;
+  }
+
+  .photo-intro .section-lead {
+    margin-top: 32px;
+  }
+
+  .photo-gallery {
+    padding-top: 50px;
+    padding-bottom: 70px;
+  }
+
+  .photo-stage {
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .photo-capa-edge,
+  .photo-george-edge {
+    position: relative;
+    width: 48%;
+  }
+
+  .photo-featured {
+    position: relative;
+    width: 100%;
+    padding: 8px;
+    order: -1;
+  }
+
+  .photo-caption {
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 48px;
+  }
+
+  .photo-caption-title,
+  .photo-caption-body {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .photo-caption-body {
+    font-size: 16px;
+  }
+
+  .photo-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .author-section {
+    padding-top: 110px;
+    padding-bottom: 120px;
+  }
+
+  .author-name {
+    margin-top: 34px;
+  }
+
+  .author-name h3 {
+    width: 100%;
+    font-size: 26px;
+  }
+
+  .author-content {
+    width: 88%;
+    flex-direction: column;
+    gap: 34px;
+    margin-top: 50px;
+  }
+
+  .author-photo-card {
+    width: 100%;
+    height: auto;
+    padding: 20px 0;
+  }
+
+  .author-photo-card img {
+    width: 45%;
+  }
+
+  .author-biography {
+    width: 100%;
+  }
+
+  .bio-block {
+    margin-bottom: 28px;
+  }
+
+  .bio-block p,
+  .award-row {
+    font-size: 16px;
+  }
+
+  .award-row {
+    gap: 16px;
+  }
+
+  .award-row strong {
+    width: 72px;
+  }
+
+
+  @media (max-width: 767px) {
+    .awards-block h3 {
+      width: 100vw;
+      margin-left: -6vw;
+      padding: 0 6vw 12px;
+    }
+
+    .book-card-image {
+      height: 230px;
+    }
+
+    .book-card-image img {
+      width: 52%;
+    }
+  }
+
+  .publication-section {
+    padding-bottom: 90px;
+  }
+
+  .publication-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 44px 16px;
+    margin-top: 44px;
+  }
+
+  .book-card {
+    width: auto;
+    height: auto;
+  }
+
+  .book-card-image {
+    height: 220px;
+  }
+
+  .book-card-image img {
+    width: 65%;
+    max-width: 100%;
+  }
+
+  .benefactor-excerpt {
+    top: 42px;
+    font-size: 11px;
+  }
+
+  .book-category {
+    margin-top: 16px;
+  }
+
+  .book-card h3 {
+    height: auto;
+    font-size: 15px;
+  }
+
+  .text-link {
+    font-size: 14px;
+  }
+
+  .references-section {
+    padding-top: 55px;
+    padding-bottom: 32px;
+  }
+
+  .reference-note {
+    width: 100%;
+    margin-top: 34px;
+    font-size: 15px;
+  }
+
+  .references-grid {
+    flex-wrap: wrap;
+    gap: 28px 16px;
+    margin-top: 56px;
+  }
+
+  .reference-column {
+    width: 46%;
+    font-size: 12px;
+  }
+
+  .footer-bottom {
+    margin-top: 50px;
+    padding-top: 14px;
+    font-size: 11px;
+  }
+}

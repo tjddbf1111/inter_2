@@ -1,0 +1,707 @@
+/* 헤더와 주요 섹션의 배치 */
+.site-header-start {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-label {
+  display: flex;
+  font-size: 21px;
+  padding: 80px 0px 20px 0px
+}
+
+.hero {
+  margin-top: 80px;
+}
+
+.hero-top {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 40px;
+}
+
+.hero-title-block {
+  grid-column: span 6;
+  width: auto;
+}
+
+.hero-title {
+  font-size: 72px;
+  line-height: 1.25;
+  font-weight: bold;
+  letter-spacing: -0.04em;
+}
+
+.hero-title-en {
+  max-width: 820px;
+  font-weight: bold;
+  letter-spacing: -0.045em;
+}
+
+.hero-title-en-block .hero-subtitle {
+  margin-top: 80px;
+}
+
+.hero-subtitle {
+  margin-top: 170px;
+  font-size: 34px;
+  font-weight: Medium;
+  line-height: 1.3;
+}
+
+.hero-image {
+  width: 100%;
+  margin-top: 150px;
+}
+
+.quote-section {
+  margin-top: 105px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.quote-header {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  border-bottom: 1px solid #232323;
+
+}
+
+.quote-header p {
+  font-size: 42px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.book-intro {
+  display: grid;
+  flex: auto;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 40px;
+  padding-top: 80px;
+  align-items: start;
+  padding-bottom: 250px;
+}
+
+.book-facts {
+  position: relative;
+  grid-column: span 4;
+  width: auto;
+}
+
+.book-facts .facts-list {
+  padding-bottom: 20px;
+}
+
+.book-facts .fact-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid #bdbdbd;
+  font-size: 21px;
+}
+
+.book-facts .fact-label {
+  min-width: 84px;
+  font-size: 21px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 31.5px;
+  letter-spacing: -0.798px;
+}
+
+.main-book-cover {
+  grid-column: span 4;
+  flex: auto;
+  display: flex;
+  justify-content: center;
+  padding: 115px 111px;
+  border: 1px solid var(--Black, #232323);
+  align-items: flex-start;
+}
+
+.main-book-cover img {
+  grid-column: span 2;
+  width: 310px;
+}
+
+.book-description {
+  flex: auto;
+  grid-column: span 4;
+}
+
+.section-stroke {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--Black, #232323);
+}
+
+.section-stroke-white {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--Black, #ffffff);
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding-bottom: 15px;
+  gap: 40px;
+}
+
+.section-heading h2 {
+  flex: 100;
+  font-size: 42px;
+  font-weight: bold;
+  line-height: normal;
+  letter-spacing: -1.26px;
+}
+
+.section-lead {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 80px;
+}
+
+.section-lead p {
+  width: calc((100% - 40px) / 2);
+  font-size: 21px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 31.5px;
+  letter-spacing: -0.798px;
+}
+
+.art-section {
+  padding-top: 110px;
+}
+
+.art-section .section-lead {
+  margin-top: 80px;
+}
+
+.artwork-list {
+  padding-top: 120px;
+  padding-bottom: 360px;
+}
+
+.artwork-row {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: auto;
+  margin-bottom: 120px;
+}
+
+.artwork-image,
+.artwork-copy {
+  width: 50%;
+}
+
+.artwork-image img {
+  width: auto;
+  opacity: 0.55;
+}
+
+.artwork-copy h3 {
+  margin-bottom: 24px;
+  font-size: 21px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.artwork-copy p {
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+/* =========================================================
+   ARTWORK HOVER — 그림과 고통
+   기본 이미지는 현재의 55% 불투명도를 유지하고,
+   작품 행에 호버/키보드 포커스가 오면 이미지와 설명 패널을 표시합니다.
+   ========================================================= */
+.art-section .artwork-row {
+  align-items: center;
+}
+
+.art-section .artwork-image {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.art-section .artwork-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.55;
+  transition: opacity 0.45s ease;
+}
+
+/* 숨겨져 있어도 기존 행 안에서 공간은 유지하므로 이미지가 이동하지 않습니다. */
+.art-section .artwork-copy {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 360px;
+  padding: clamp(24px, 3vw, 48px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: center;
+
+  color: #ffffff;
+  background: #232323;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease,
+    visibility 0s linear 0.45s;
+}
+
+.art-section .artwork-copy h3 {
+  color: #ffffff;
+  margin: 0 0 20px;
+}
+
+.art-section .artwork-copy p {
+  color: #c8c8c8;
+  margin: 0;
+}
+
+/* 작품 행 전체에 호버하거나 키보드로 포커스하면 같은 효과 적용 */
+.art-section .artwork-row:hover .artwork-image img,
+.art-section .artwork-row:focus .artwork-image img,
+.art-section .artwork-row:focus-within .artwork-image img {
+  opacity: 1;
+}
+
+.art-section .artwork-row:hover .artwork-copy,
+.art-section .artwork-row:focus .artwork-copy,
+.art-section .artwork-row:focus-within .artwork-copy {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease,
+    visibility 0s;
+}
+
+.art-section .artwork-row:focus-visible {
+  outline: 1px solid #232323;
+  outline-offset: 8px;
+}
+
+.photo-intro {
+  padding-bottom: 120px;
+}
+
+
+.photo-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 29vw, 640px);
+  margin: 0;
+}
+
+.photo-capa-edge {
+  position: absolute;
+  top: 26%;
+  left: 0;
+  width: 12.7%;
+  opacity: 0.45;
+}
+
+.photo-featured {
+  position: absolute;
+  top: 0;
+  left: 26%;
+  width: 50.3%;
+  box-sizing: border-box;
+  padding: 0;
+  border: 14px solid #ffffff;
+  background: #ffffff;
+}
+
+.photo-george-edge {
+  position: absolute;
+  top: 3.5%;
+  left: 89.5%;
+  width: 10.5%;
+  opacity: 0.45;
+}
+
+.photo-stage-next {
+  display: none;
+}
+
+
+.photo-caption-title {
+  width: 14.7%;
+  margin-right: 10.9%;
+}
+
+.photo-caption-title h3 {
+  font-size: 21px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.photo-caption-title p {
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+.photo-caption-body {
+  width: 820px;
+  margin-right: 19.5%;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.photo-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 18px;
+  width: 6.1%;
+  font-size: 28px;
+}
+
+/* ========================================
+   PHOTO CAPTION
+   제목 / 본문 / 화살표의 위치 통일
+======================================== */
+
+.photo-caption-container {
+  width: 100%;
+  max-width: 1080px;
+
+  margin-inline: auto;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, 2.2fr) 64px;
+
+  column-gap: 40px;
+
+  align-items: start;
+
+  position: relative;
+}
+
+
+/* 제목 */
+
+.photo-caption-title {
+  grid-column: 1;
+  grid-row: 1;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  align-self: start;
+}
+
+
+/* 제목 내부 요소의 기본 여백 제거 */
+
+.photo-caption-title h3,
+.photo-caption-title p {
+  margin-top: 0;
+}
+
+
+/* 본문 */
+
+.photo-caption-body {
+  grid-column: 2;
+  grid-row: 1;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  align-self: start;
+
+  line-height: 1.7;
+
+  overflow-wrap: break-word;
+}
+
+
+/* 화살표 */
+
+.photo-controls {
+  grid-column: 3;
+  grid-row: 1;
+
+  display: flex;
+
+  justify-content: flex-end;
+  align-items: flex-start;
+
+  gap: 16px;
+
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  align-self: start;
+}
+
+
+/* 화살표 버튼 */
+
+.photo-controls button {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+
+  padding: 0;
+  margin: 0;
+
+  flex-shrink: 0;
+
+  background: transparent;
+  border: none;
+
+  cursor: pointer;
+}
+
+.author-section {
+  padding-top: 330px;
+  padding-bottom: 360px;
+}
+
+.author-name {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 95px;
+}
+
+.section-lead h3 {
+  width: calc((100% - 40px) / 2);
+  align-self: stretch;
+  font-size: 34px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.author-content {
+  display: flex;
+  align-items: stretch;
+  gap: 40px;
+  width: 100%;
+  max-width: 1520px;
+  box-sizing: border-box;
+
+  margin: clamp(64px, 6vw, 96px) auto 0;
+}
+
+.author-photo-box {
+  display: flex;
+  width: 500px;
+  height: 400px;
+  padding: 175px 144px 175px 144px;
+  align-items: flex;
+  background-color: #232323;
+}
+
+.author-photo-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.author-biography {
+  display: flex;
+  width: 820px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 80px;
+}
+
+.bio-block h3 {
+  margin-bottom: 15px;
+  font-size: 21px;
+  font-weight: bold
+}
+
+.award-row {
+  display: flex;
+  gap: 40px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--Black, #232323);
+}
+
+.award-row strong {
+  width: 103px;
+  flex: none;
+  font-weight: 500;
+  line-height: 29.5px;
+  letter-spacing: -0.45px;
+}
+
+.award-row p {
+  flex: auto;
+}
+
+.publication-section {
+  padding-top: 0;
+  margin-bottom: 250px;
+}
+
+.publication-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 120px 40px;
+  margin-top: 80px;
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  grid-row: span 1;
+  grid-column: span 1;
+  justify-self: stretch;
+
+}
+
+.book-card-image {
+  position: relative;
+  width: 100%;
+  height: 371px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #232323;
+}
+
+.book-card-image img {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  width: 42%;
+}
+
+.book-category {
+  align-self: stretch;
+  padding-top: 20px;
+  padding-bottom: 10px;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 23px;
+  letter-spacing: -0.56px;
+
+}
+
+.book-card h3 {
+  align-self: stretch;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 27.5px;
+  letter-spacing: -0.45px;
+}
+
+.book-card h3 span {
+  font-weight: 400;
+}
+
+.text-link {
+  padding-top: 20px;
+}
+
+.references-section {
+  color: #e0e0e0;
+  background: #232323;
+  padding-top: 80px;
+  padding-bottom: 55px;
+}
+
+.reference-note {
+  display: flex;
+  justify-content: flex-end;
+  width: 50%;
+  margin-top: 94px;
+  margin-left: auto;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+
+.references-grid {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  margin-top: 150px;
+}
+
+.reference-column {
+  width: 14.68%;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 23px;
+  letter-spacing: -0.56px;
+  color: #ababab;
+  word-break: keep-all;
+}
+
+.reference-list {
+  list-style-type: disc;
+  margin: 0;
+}
+
+.reference-list li {
+  margin-bottom: 5px;
+}
+
+.reference-column p {
+  margin-bottom: 22px;
+}
+
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 90px;
+  padding-top: 20px;
+  border-top: 1px solid #666666;
+  color: #ababab;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 23px;
+  letter-spacing: -0.56px;
+}

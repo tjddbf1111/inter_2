@@ -1,0 +1,375 @@
+/* =========================================
+   WAR & PHOTOGRAPHY — CSS-only photo carousel
+   라디오 버튼 + label을 사용하므로 JavaScript가 필요하지 않습니다.
+   ========================================= */
+
+.photo-gallery {
+  position: relative;
+  color: #ffffff;
+  background: #232323;
+  padding: clamp(56px, 7vw, 100px) 0 clamp(72px, 10vw, 150px);
+  overflow: hidden;
+}
+
+/* 라디오 입력은 시각적으로 숨기되 키보드/스크린리더 접근은 유지 */
+.photo-gallery .photo-slide-state {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 선택된 슬라이드만 표시 */
+.photo-gallery .photo-slide {
+  display: none;
+  width: 100%;
+  animation: photo-slide-appear 0.32s ease both;
+}
+
+.photo-gallery .photo-slide-state:checked+.photo-slide {
+  display: block;
+}
+
+.photo-gallery .photo-slide-state:focus-visible+.photo-slide .photo-frame {
+  outline: 2px solid #f4d7d5;
+  outline-offset: 8px;
+}
+
+@keyframes photo-slide-appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* 사진 스테이지: 모든 슬라이드에서 동일한 높이를 유지 */
+.photo-gallery .photo-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(580px, 52vw, 760px);
+  min-height: 0;
+  padding: 80px 0;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+/* 좌우 미리보기 */
+.photo-gallery .photo-side-preview {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: clamp(120px, 15vw, 260px);
+  height: clamp(150px, 23vw, 340px);
+  margin: 0;
+  overflow: hidden;
+  opacity: 0.48;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.photo-gallery .photo-side-preview--prev {
+  left: 0;
+}
+
+.photo-gallery .photo-side-preview--next {
+  right: 0;
+}
+
+.photo-gallery .photo-side-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.photo-gallery .photo-side-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #303030;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-sizing: border-box;
+}
+
+/* 메인 프레임: 각 figure의 인라인 CSS 변수에서 크기를 개별 설정 */
+.photo-gallery .photo-frame {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: var(--photo-frame-width, min(64vw, 820px));
+  aspect-ratio: var(--photo-frame-ratio, 16 / 9);
+  max-width: calc(100vw - 80px);
+  max-height: calc(100% - 24px);
+  margin: 0;
+  padding: 12px;
+}
+
+.photo-gallery .photo-main-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--photo-image-fit, contain);
+  object-position: center;
+}
+
+.photo-gallery .photo-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  color: #777777;
+  background: #ffffff;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* 프레임 네 모서리 */
+.photo-gallery .photo-frame-corner {
+  position: absolute;
+  z-index: 3;
+  width: clamp(18px, 2vw, 28px);
+  height: clamp(18px, 2vw, 28px);
+  border-color: #ffffff;
+  border-style: solid;
+  pointer-events: none;
+}
+
+.photo-gallery .photo-frame-corner--tl {
+  top: -28px;
+  left: -28px;
+  border-width: 2px 0 0 2px;
+}
+
+.photo-gallery .photo-frame-corner--tr {
+  top: -28px;
+  right: -28px;
+  border-width: 2px 2px 0 0;
+}
+
+.photo-gallery .photo-frame-corner--bl {
+  bottom: -28px;
+  left: -28px;
+  border-width: 0 0 2px 2px;
+}
+
+.photo-gallery .photo-frame-corner--br {
+  right: -28px;
+  bottom: -28px;
+  border-width: 0 2px 2px 0;
+}
+
+/* 캡션: 스테이지 높이와 무관하게 항상 같은 좌표에서 시작 */
+.photo-gallery .photo-caption {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.28fr) minmax(0, 1fr) 88px;
+  align-items: start;
+  column-gap: clamp(24px, 4vw, 64px);
+  width: min(calc(100% - 80px), 1520px);
+  min-height: 110px;
+  margin: 80px auto 0;
+}
+
+.photo-gallery .photo-caption-title {
+  grid-column: 1;
+  align-self: start;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.photo-gallery .photo-caption-title h3 {
+  margin: 0;
+  font-size: clamp(16px, 1.35vw, 21px);
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.photo-gallery .photo-caption-title p {
+  margin: 8px 0 0;
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.5;
+}
+
+.photo-gallery .photo-caption-title h3:empty,
+.photo-gallery .photo-caption-title p:empty {
+  display: none;
+}
+
+.photo-gallery .photo-caption-body {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.photo-gallery .photo-caption-body:empty {
+  display: none;
+}
+
+/* 화살표는 독립된 고정 열에 배치 */
+.photo-gallery .photo-controls {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  align-self: start;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(12px, 1.5vw, 22px);
+  width: 88px;
+  margin: 0;
+  padding: 0;
+}
+
+.photo-gallery .photo-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: #ffffff;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transform: none;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.photo-gallery .photo-arrow:hover {
+  transform: scale(1.14);
+}
+
+.photo-gallery .photo-arrow:active {
+  transform: scale(1.04);
+}
+
+.photo-gallery .photo-arrow:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .photo-gallery .photo-stage {
+    height: clamp(640px, 70vw, 740px);
+  }
+
+  .photo-gallery .photo-frame {
+    width: var(--photo-frame-width-tablet, min(70vw, 720px));
+  }
+
+  .photo-gallery .photo-side-preview {
+    width: clamp(100px, 15vw, 180px);
+    height: clamp(130px, 23vw, 260px);
+  }
+
+  .photo-gallery .photo-caption {
+    grid-template-columns: minmax(140px, 0.4fr) minmax(0, 1fr) 80px;
+    column-gap: 24px;
+    margin-top: 64px;
+  }
+
+  .photo-gallery .photo-controls {
+    width: 80px;
+  }
+}
+
+@media (max-width: 640px) {
+  .photo-gallery {
+    padding-top: 52px;
+    padding-bottom: 72px;
+  }
+
+  .photo-gallery .photo-stage {
+    height: clamp(480px, 80vw, 560px);
+    padding: 8px 0;
+  }
+
+  .photo-gallery .photo-frame {
+    width: var(--photo-frame-width-mobile, min(82vw, 560px));
+    padding: 8px;
+  }
+
+  .photo-gallery .photo-frame-corner--tl {
+    top: -24px;
+    left: -24px;
+  }
+
+  .photo-gallery .photo-frame-corner--tr {
+    top: -24px;
+    right: -24px;
+  }
+
+  .photo-gallery .photo-frame-corner--bl {
+    bottom: -24px;
+    left: -24px;
+  }
+
+  .photo-gallery .photo-frame-corner--br {
+    right: -24px;
+    bottom: -24px;
+  }
+
+  .photo-gallery .photo-side-preview {
+    width: 17vw;
+    height: 25vw;
+    opacity: 0.25;
+  }
+
+  .photo-gallery .photo-caption {
+    grid-template-columns: minmax(0, 1fr) 72px;
+    grid-template-rows: auto auto;
+    width: calc(100% - 40px);
+    column-gap: 16px;
+    row-gap: 18px;
+    margin-top: 42px;
+  }
+
+  .photo-gallery .photo-caption-title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .photo-gallery .photo-caption-body {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .photo-gallery .photo-controls {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
+    width: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-gallery .photo-slide {
+    animation-duration: 0.01ms;
+  }
+
+  .photo-gallery .photo-arrow {
+    transition-duration: 0.01ms;
+  }
+}
