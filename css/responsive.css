@@ -1,19 +1,3 @@
-/* =========================================================
-   RESPONSIVE.CSS
-   Tablet: 768–1023px
-   Mobile: up to 767px
-   Mobile measurements are based on Mobile_ai.fig (390px frame).
-   Desktop styles remain in layout.css / component.css.
-========================================================= */
-
-/* Desktop reference columns remain six independent flex items.
-   On mobile the same columns are grouped into two reading stacks. */
-
-/* ========================================
-   ARTWORK MODAL — BASE
-======================================== */
-
-/* PC에서는 팝업용 Checkbox 비활성화 */
 .artwork-modal-toggle {
   display: none;
 }
@@ -115,9 +99,6 @@
   }
 }
 
-/* ---------------------------------------------------------
-   MOBILE — Figma frame: 390 × 12213px
---------------------------------------------------------- */
 @media (max-width: 767px) {
   :root {
     --mobile-gutter: 24px;
@@ -149,9 +130,6 @@
     margin-right: auto;
   }
 
-  /* ======================================
-     01. HEADER + HERO
-  ====================================== */
 
   .site-header-start.container {
     width: var(--mobile-content);
@@ -233,6 +211,7 @@
 
   .quote-header {
     display: block;
+
   }
 
   .quote-section.container {
@@ -244,9 +223,6 @@
     letter-spacing: -0.7px;
   }
 
-  /* ======================================
-     03. BOOK INTRO
-  ====================================== */
 
   .book-intro.container {
     display: flex;
@@ -258,8 +234,6 @@
     padding-bottom: 0;
   }
 
-  /* Flatten facts wrapper so the mobile order matches Figma:
-     facts → cover → actions → description. */
   .book-facts {
     display: contents;
   }
@@ -380,9 +354,7 @@
     line-height: 24.5px;
   }
 
-  /* ======================================
-     04. SECTION HEADINGS + LEADS
-  ====================================== */
+
 
   .section-stroke,
   .section-stroke-white {
@@ -424,12 +396,11 @@
   }
 
 
-  /* 팝업이 열린 동안 배경 페이지 스크롤 방지 */
   body:has(.artwork-modal-toggle:checked) {
     overflow: hidden;
   }
 
-  /* 모바일에서만 Checkbox 활성화 */
+
   .art-section .artwork-modal-toggle {
     display: block;
 
@@ -454,14 +425,12 @@
     border: 0;
   }
 
-  /* 모바일에서 이미지 클릭 가능 */
+
   .art-section .artwork-image-trigger {
     cursor: pointer;
   }
 
-  /* ----------------------------------------
-   01. 기본 이미지 상태
----------------------------------------- */
+
 
   .art-section .artwork-row .artwork-modal .artwork-image img {
     opacity: 0.5;
@@ -474,15 +443,13 @@
       filter 0.35s ease;
   }
 
-  /* 이미지 주변 배경 */
+
   .art-section .artwork-image {
     background: #232323;
   }
 
 
-  /* ----------------------------------------
-   02. 팝업 전체 화면
----------------------------------------- */
+
 
   .artwork-modal-toggle:checked~.artwork-modal {
 
@@ -505,9 +472,6 @@
   }
 
 
-  /* ----------------------------------------
-   03. 팝업 이미지
----------------------------------------- */
 
   .art-section .artwork-modal-toggle:checked~.artwork-modal .artwork-image {
 
@@ -532,7 +496,7 @@
     background: #232323;
   }
 
-  /* 팝업에서 이미지 원래 농도 복원 */
+
 
   .artwork-modal-toggle:checked~.artwork-modal .artwork-image img {
 
@@ -544,7 +508,6 @@
 
     object-fit: contain;
     object-position: center;
-    /* 이미지 확대 */
     transform: scale(var(--artwork-image-scale, 1));
 
     transform-origin: center center;
@@ -557,15 +520,12 @@
   }
 
 
-  /* 팝업 안에서는 이미지 재클릭 방지 */
+
   .artwork-modal-toggle:checked~.artwork-modal .artwork-image-trigger {
     pointer-events: none;
   }
 
 
-  /* ----------------------------------------
-   04. 작품 설명 영역
----------------------------------------- */
 
   .art-section .artwork-modal-toggle:checked~.artwork-modal .artwork-copy {
 
@@ -606,7 +566,6 @@
   }
 
 
-  /* 작품 제목 */
   .artwork-modal .artwork-copy h3 {
 
     margin: 0 0 32px;
@@ -620,7 +579,7 @@
   }
 
 
-  /* 작품 설명 */
+
   .artwork-modal .artwork-modal-description {
 
     margin: 0;
@@ -631,10 +590,6 @@
     letter-spacing: -0.2px;
   }
 
-
-  /* ----------------------------------------
-   06. 닫기 버튼
----------------------------------------- */
 
   .artwork-modal-toggle:checked~.artwork-modal .artwork-modal-close {
 
@@ -732,15 +687,13 @@
 
 
 
-  /* The mobile Figma composition uses image-only artwork rows.
-     Keep copy in HTML for editing / desktop, but do not show it here. */
+
+
   .art-section .artwork-copy {
     display: none;
   }
 
-  /* ======================================
-     06. WAR AND PHOTOGRAPHY INTRO
-  ====================================== */
+
 
   .photo-intro {
     padding-bottom: 60px;
@@ -750,9 +703,7 @@
     margin-top: 50px;
   }
 
-  /* ======================================
-     07. PHOTO GALLERY
-  ====================================== */
+
 
   .photo-gallery {
     width: 100%;
@@ -849,7 +800,7 @@
 
     grid-template-columns: minmax(0, 1fr);
 
-    /* 제목 / 본문 / 화살표 높이 고정 */
+
     grid-template-rows:
       107px 221px 24px;
 
@@ -921,9 +872,7 @@
     transform: none;
   }
 
-  /* ======================================
-     08. AUTHOR
-  ====================================== */
+
 
   .author-section {
     display: grid;
@@ -937,8 +886,7 @@
     grid-row: 1;
   }
 
-  /* Reorder the existing desktop DOM to match the mobile Figma:
-     heading → portrait → name → biography. */
+
   .author-content.container {
     display: contents;
   }
@@ -1049,9 +997,7 @@
     line-height: 24.5px;
   }
 
-  /* ======================================
-     09. PUBLICATIONS
-  ====================================== */
+
 
   .publication-section {
     padding-top: 0;
@@ -1162,11 +1108,6 @@
     transform: none;
   }
 
-
-
-  /* ======================================
-     10. REFERENCES / FOOTER
-  ====================================== */
 
   .references-section {
     padding-top: 70px;
