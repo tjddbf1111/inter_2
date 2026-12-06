@@ -260,12 +260,12 @@
     0 1px 2px rgba(0, 0, 0, 0.75),
     0 3px 9px rgba(0, 0, 0, 0.35);
 
-  /* 초기 상태 */
+
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 
-  /* 중앙 정렬 및 등장 모션 */
+
   transform: translate(-50%, calc(-50% + 8px));
 
   transition:
@@ -274,13 +274,13 @@
     visibility 0s linear 0.5s;
 }
 
-/* 마우스 호버 시 이미지 투명도 */
+
 .book-card:hover .book-card-image img,
 .book-card:focus-within .book-card-image img {
   opacity: 0.45;
 }
 
-/* 마우스 호버 시 텍스트 등장 */
+
 .book-card:hover .book-card-excerpt,
 .book-card:focus-within .book-card-excerpt {
   opacity: 1;
@@ -293,7 +293,7 @@
     visibility 0s;
 }
 
-/* 카드 전체를 클릭 영역으로 설정 */
+
 .book-card-hitarea {
   position: absolute;
   inset: 0;
@@ -301,7 +301,6 @@
   z-index: 2;
 }
 
-/* 기존 자세히 보기 링크는 클릭 영역 위에 유지 */
 .book-card .text-link {
   position: relative;
   z-index: 3;
@@ -322,7 +321,6 @@
   transition: color 0.3s ease;
 }
 
-/* 화살표 */
 .text-link-arrow {
   display: inline-block;
   line-height: 1;
@@ -331,7 +329,6 @@
   transition: transform 0.3s ease;
 }
 
-/* 밑줄 기본 상태 */
 .text-link::after {
   content: "";
   position: absolute;
@@ -346,7 +343,6 @@
   transition: width 0.3s ease;
 }
 
-/* 호버 시 글자색 변경 */
 .text-link:hover,
 .text-link:focus-visible {
   color: #232323;
