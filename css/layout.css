@@ -46,6 +46,12 @@
   margin-top: 150px;
 }
 
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .quote-section {
   margin-top: 105px;
   padding-top: 15px;
