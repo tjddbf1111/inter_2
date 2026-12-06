@@ -33,13 +33,7 @@
   display: none;
 }
 
-.reference-stack {
-  display: contents;
-}
 
-/* ---------------------------------------------------------
-   TABLET
---------------------------------------------------------- */
 @media (min-width: 768px) and (max-width: 1023px) {
   .container {
     width: 100%;
@@ -237,13 +231,8 @@
     object-fit: cover;
   }
 
-  /* ======================================
-     02. QUOTE
-  ====================================== */
-
   .quote-header {
     display: block;
-    gap: 0;
   }
 
   .quote-section.container {
@@ -630,17 +619,6 @@
     color: #ffffff;
   }
 
-  /* 작가 및 연도 */
-  .artwork-modal .artwork-modal-credit {
-
-    margin: 0 0 28px;
-
-    font-size: 20px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: 29.5px;
-    letter-spacing: -0.76px;
-  }
 
   /* 작품 설명 */
   .artwork-modal .artwork-modal-description {
@@ -752,11 +730,7 @@
     transition: none;
   }
 
-  .art-section .artwork-row:hover .artwork-image img,
-  .art-section .artwork-row:focus .artwork-image img,
-  .art-section .artwork-row:focus-within .artwork-image img {
-    opacity: 1;
-  }
+
 
   /* The mobile Figma composition uses image-only artwork rows.
      Keep copy in HTML for editing / desktop, but do not show it here. */
@@ -839,11 +813,6 @@
     right: -186px;
   }
 
-  .photo-gallery .photo-side-preview img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
 
   .photo-gallery .photo-frame-corner {
     width: 20px;
@@ -1233,12 +1202,6 @@
     margin: 60px auto 0;
   }
 
-  .reference-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    min-width: 0;
-  }
 
   .reference-column {
     width: 100%;

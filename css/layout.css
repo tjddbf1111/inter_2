@@ -163,9 +163,7 @@
   padding-top: 110px;
 }
 
-.art-section .section-lead {
-  margin-top: 80px;
-}
+
 
 .artwork-list {
   padding-top: 120px;
@@ -185,13 +183,6 @@
   width: 50%;
 }
 
-.artwork-copy h3 {
-  margin-bottom: 24px;
-}
-
-.art-section .artwork-row {
-  align-items: center;
-}
 
 .art-section .artwork-image {
   flex: 0 1 auto;
@@ -271,20 +262,8 @@
 }
 
 
-.photo-caption-title {
-  width: 14.7%;
-  margin-right: 10.9%;
-}
-
-.photo-caption-title h3 {
-  font-size: 21px;
-  line-height: 1.5;
-  font-weight: 700;
-}
-
 .photo-caption-title p {
   margin-top: 8px;
-  font-size: 18px;
 }
 
 .photo-caption-body {
@@ -364,25 +343,6 @@
 }
 
 
-.photo-caption-container {
-  width: 100%;
-  max-width: 1080px;
-
-  margin-inline: auto;
-
-  display: grid;
-
-  grid-template-columns:
-    minmax(0, 1fr) minmax(0, 2.2fr) 64px;
-
-  column-gap: 40px;
-
-  align-items: start;
-
-  position: relative;
-}
-
-
 /* 제목 */
 
 .photo-caption-title {
@@ -394,10 +354,7 @@
   align-self: start;
 }
 
-.photo-caption-title h3,
-.photo-caption-title p {
-  margin-top: 0;
-}
+
 
 .photo-caption-body {
   grid-column: 2;
@@ -416,26 +373,6 @@
 }
 
 
-/* 화살표 */
-
-.photo-controls {
-  grid-column: 3;
-  grid-row: 1;
-
-  display: flex;
-
-  justify-content: flex-end;
-  align-items: flex-start;
-
-  gap: 16px;
-
-  width: 100%;
-
-  margin: 0;
-  padding: 0;
-
-  align-self: start;
-}
 
 
 /* 화살표 버튼 */
@@ -565,9 +502,6 @@
   font-weight: 400;
 }
 
-.text-link {
-  padding-top: 20px;
-}
 
 .references-section {
   color: #ffffff;

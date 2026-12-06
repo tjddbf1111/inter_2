@@ -23,7 +23,7 @@
 }
 
 body {
-   font-family: "YMG MuncheGothic", "Noto Sans KR", sans-serif;
+   font-family: "YMGMuncheGothic", "Noto Sans KR", sans-serif;
    font-size: 18px;
    font-style: normal;
    font-weight: 400;
@@ -38,7 +38,7 @@ body {
 .hero-title-en,
 .section-heading h2:last-child,
 .footer-bottom span:last-child {
-   font-family: "YMG MuncheGothic", sans-serif;
+   font-family: "YMGMuncheGothic", sans-serif;
 }
 
 h1,

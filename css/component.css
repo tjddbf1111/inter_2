@@ -1,11 +1,3 @@
-.photo-gallery .photo-side-placeholder {
-  width: 100%;
-  height: 100%;
-  background: #232323;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-sizing: border-box;
-}
-
 /* 메인 프레임: 각 figure의 인라인 CSS 변수에서 크기를 개별 설정 */
 .photo-gallery .photo-frame {
   position: relative;
@@ -27,19 +19,6 @@
   object-position: center;
 }
 
-.photo-gallery .photo-image-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  padding: 20px;
-  box-sizing: border-box;
-  color: #232323;
-  background: #ffffff;
-  font-size: 14px;
-  text-align: center;
-}
 
 .photo-gallery .photo-frame-corner {
   position: absolute;
