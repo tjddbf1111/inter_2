@@ -48,18 +48,5 @@ dd {
    margin-right: auto;
 }
 
-.grid-12 {
-   display: grid;
-   grid-template-columns: repeat(12, minmax(0, 1fr));
-   column-gap: 40px;
-}
-
-/* 영문/숫자 정보가 많은 보조 표기 */
-.text-meta {
-   font-family: "Inter", "Noto Sans KR", sans-serif;
-   font-size: 14px;
-   line-height: 1.45;
-}
-
 /* [애니메이션 추가 위치]
    공통 등장 모션은 component.css에 작성합니다. */
